@@ -88,7 +88,7 @@ When there's no way to play sound, it prints a warning starting `Warning:` on st
 ## How this port does it
 
 - **Objective-C with Foundation.** On macOS it builds with Apple's clang and Foundation framework, from the Xcode command-line tools. On Linux and Windows it builds with [GNUstep](https://gnustep.github.io)'s Foundation, gnustep-base: Ubuntu's `gnustep-devel` package, and MSYS2's UCRT64 packages on Windows.
-- **Classic Objective-C**, with manual memory management, no literals and no blocks, so the same source builds with GNUstep's gcc as well as clang.
+- **Classic Objective-C**, with manual memory management, no literals and no blocks, so the same source builds with Apple's clang, GNUstep's gcc on Linux and GNUstep's clang on Windows.
 - `src/MorseConverter.m` encodes and decodes, `src/MorsePlayer.m` makes and plays the tones, `src/MorseCommand.m` is the command line, and `src/main.m` hands it the arguments.
 - **Sound:** the tones go into a temporary WAV file, deleted afterwards. macOS plays it with `afplay` and Windows with the `PlaySound` call from `winmm`. On Linux and other systems, it's the first of `paplay`, `pw-play`, `aplay`, `play` and `ffplay` found on the `PATH`, and with none of them there's no sound. Players are started directly, never through a shell.
 - **Characters:** encoding reads the input a character at a time as a person sees it, so a letter and its accent are one unsupported character.

@@ -137,12 +137,12 @@ static BOOL onPath(NSString *program) {
 }
 
 + (BOOL)play:(NSString *)morse {
-    NSString *name = [NSString stringWithFormat:@"morse-%d-%lu.wav", (int)getpid(),
-                      (unsigned long)[[NSDate date] timeIntervalSince1970]];
+    NSString *name = [NSString stringWithFormat:@"morse-%@.wav",
+                      [[NSProcessInfo processInfo] globallyUniqueString]];
     NSString *path = [NSTemporaryDirectory() stringByAppendingPathComponent:name];
     if (![[self wavData:morse] writeToFile:path atomically:NO]) {
         fprintf(stderr, "Warning: Audio unavailable (couldn't write %s). --play will be skipped.\n",
-                [path fileSystemRepresentation]);
+                [path UTF8String]);
         return NO;
     }
     BOOL played = NO;

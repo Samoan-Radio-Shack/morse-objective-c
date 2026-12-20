@@ -39,5 +39,5 @@ jobs:
       - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2.35.0
         with:
           msystem: UCRT64
-          install: make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-gnustep-make mingw-w64-ucrt-x86_64-gnustep-base
+          install: make mingw-w64-ucrt-x86_64-clang mingw-w64-ucrt-x86_64-lld mingw-w64-ucrt-x86_64-gnustep-make mingw-w64-ucrt-x86_64-gnustep-base
       - run: . "$(cygpath -u "$MINGW_PREFIX")/share/GNUstep/Makefiles/GNUstep.sh" && make test
