@@ -13,6 +13,10 @@ ifeq ($(UNAME),Darwin)
 else
   CC := $(shell gnustep-config --variable=CC)
   OBJCFLAGS := $(shell gnustep-config --objc-flags) -Wall
+  # GNUstep's gcc on Linux defaults to C89; its clang on Windows names a standard already.
+  ifeq (,$(findstring -std=,$(OBJCFLAGS)))
+    OBJCFLAGS += -std=gnu99
+  endif
   LIBS := $(shell gnustep-config --base-libs) -lm
   EXE :=
   ifneq (,$(findstring MINGW,$(UNAME)))

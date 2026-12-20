@@ -30,7 +30,7 @@ make
 **Windows:** install [MSYS2](https://www.msys2.org), and in its UCRT64 shell:
 
 ```bash
-pacman -S make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-gnustep-make mingw-w64-ucrt-x86_64-gnustep-base
+pacman -S make mingw-w64-ucrt-x86_64-clang mingw-w64-ucrt-x86_64-lld mingw-w64-ucrt-x86_64-gnustep-make mingw-w64-ucrt-x86_64-gnustep-base
 . "$(cygpath -u "$MINGW_PREFIX")/share/GNUstep/Makefiles/GNUstep.sh"
 make
 ```
